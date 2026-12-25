@@ -2,11 +2,11 @@
 
 Deterministic Commercial Real Estate (CRE) and development PF underwriting API and remote MCP server. TrancheIQ sizes debt under DSCR, debt yield, LTV, and LTC constraints, models ground-up development project-finance sensitivity, and screens deal risk with a credit-style memo. The engines are deterministic: the same inputs return the same math, so an LLM does not have to do the arithmetic itself.
 
-Live app: [https://trancheiq.apps.grok.bot](https://trancheiq.apps.grok.bot)
+Live app: [https://gettrancheiq.com](https://gettrancheiq.com)
 
-Developer docs: [https://trancheiq.apps.grok.bot/developers](https://trancheiq.apps.grok.bot/developers)
+Developer docs: [https://gettrancheiq.com/developers](https://gettrancheiq.com/developers)
 
-Remote MCP endpoint (Streamable HTTP, JSON-RPC 2.0): `https://trancheiq.apps.grok.bot/api/mcp`
+Remote MCP endpoint (Streamable HTTP, JSON-RPC 2.0): `https://gettrancheiq.com/api/mcp`
 
 Outputs are screening math under the assumptions you supply. They are not lending, credit, or investment decisions.
 
@@ -22,9 +22,9 @@ Unauthenticated demo calls work and are rate-limited. A free sandbox API key is 
 
 No login required:
 
-- Development PF sensitivity: [https://trancheiq.apps.grok.bot/calculators/development-pf](https://trancheiq.apps.grok.bot/calculators/development-pf)
-- Debt sizing (DSCR / debt yield / LTV / LTC): [https://trancheiq.apps.grok.bot/calculators/debt-sizing](https://trancheiq.apps.grok.bot/calculators/debt-sizing)
-- Sample credit risk memo: [https://trancheiq.apps.grok.bot/sample-memo](https://trancheiq.apps.grok.bot/sample-memo)
+- Development PF sensitivity: [https://gettrancheiq.com/calculators/development-pf](https://gettrancheiq.com/calculators/development-pf)
+- Debt sizing (DSCR / debt yield / LTV / LTC): [https://gettrancheiq.com/calculators/debt-sizing](https://gettrancheiq.com/calculators/debt-sizing)
+- Sample credit risk memo: [https://gettrancheiq.com/sample-memo](https://gettrancheiq.com/sample-memo)
 
 ## Remote MCP client setup
 
@@ -35,7 +35,7 @@ Use this remote server URL in Cursor, Claude Desktop, Windsurf, and other client
   "mcpServers": {
     "trancheiq": {
       "type": "http",
-      "url": "https://trancheiq.apps.grok.bot/api/mcp"
+      "url": "https://gettrancheiq.com/api/mcp"
     }
   }
 }
@@ -48,7 +48,7 @@ Demo MCP calls do not require a key. For metered use, send a sandbox or paid API
 Verified handshake (no key):
 
 ```bash
-curl -sS https://trancheiq.apps.grok.bot/api/mcp \
+curl -sS https://gettrancheiq.com/api/mcp \
   -H "Content-Type: application/json" \
   -H "Accept: application/json, text/event-stream" \
   -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"example","version":"1.0"}}}'
@@ -59,7 +59,7 @@ The live server answered `initialize` with `serverInfo.name` `TrancheIQ`, versio
 List tools:
 
 ```bash
-curl -sS https://trancheiq.apps.grok.bot/api/mcp \
+curl -sS https://gettrancheiq.com/api/mcp \
   -H "Content-Type: application/json" \
   -H "Accept: application/json, text/event-stream" \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}'
@@ -67,7 +67,7 @@ curl -sS https://trancheiq.apps.grok.bot/api/mcp \
 
 ## MCP tools
 
-These three tools were returned by a live `tools/list` call to `POST https://trancheiq.apps.grok.bot/api/mcp`.
+These three tools were returned by a live `tools/list` call to `POST https://gettrancheiq.com/api/mcp`.
 
 ### `underwrite_development_pf`
 
@@ -134,7 +134,7 @@ Run the TrancheIQ 0–100 deal risk score with covenant diagnostics for a develo
 
 ## REST API
 
-OpenAPI 3.1: [https://trancheiq.apps.grok.bot/api/openapi.json](https://trancheiq.apps.grok.bot/api/openapi.json)
+OpenAPI 3.1: [https://gettrancheiq.com/api/openapi.json](https://gettrancheiq.com/api/openapi.json)
 
 A copy of the live spec is in [`openapi.json`](openapi.json).
 
@@ -154,7 +154,7 @@ A copy of the live spec is in [`openapi.json`](openapi.json).
 Development PF:
 
 ```bash
-curl -sS https://trancheiq.apps.grok.bot/api/v1/underwrite/development-pf \
+curl -sS https://gettrancheiq.com/api/v1/underwrite/development-pf \
   -H "Content-Type: application/json" \
   -d '{
     "landCost": 11400000,
@@ -173,7 +173,7 @@ curl -sS https://trancheiq.apps.grok.bot/api/v1/underwrite/development-pf \
 Debt sizing:
 
 ```bash
-curl -sS https://trancheiq.apps.grok.bot/api/v1/underwrite/debt-sizing \
+curl -sS https://gettrancheiq.com/api/v1/underwrite/debt-sizing \
   -H "Content-Type: application/json" \
   -d '{
     "stabilizedNoi": 5180000,
@@ -192,7 +192,7 @@ curl -sS https://trancheiq.apps.grok.bot/api/v1/underwrite/debt-sizing \
 Screener, with an API key:
 
 ```bash
-curl -sS https://trancheiq.apps.grok.bot/api/v1/underwrite/screener \
+curl -sS https://gettrancheiq.com/api/v1/underwrite/screener \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $TRANCHEIQ_API_KEY" \
   -d '{
@@ -222,13 +222,13 @@ Checkout is on Gumroad.
 - Team, $399/month: [https://mesojunster.gumroad.com/l/trancheiq-team](https://mesojunster.gumroad.com/l/trancheiq-team)
 - API & MCP credits, $49 for 1,000 calls: [https://mesojunster.gumroad.com/l/trancheiq-credits](https://mesojunster.gumroad.com/l/trancheiq-credits)
 
-After purchase, activate the license key on the [developer page](https://trancheiq.apps.grok.bot/developers).
+After purchase, activate the license key on the [developer page](https://gettrancheiq.com/developers).
 
 ## Policies
 
-- Terms: [https://trancheiq.apps.grok.bot/terms](https://trancheiq.apps.grok.bot/terms)
-- Privacy: [https://trancheiq.apps.grok.bot/privacy](https://trancheiq.apps.grok.bot/privacy)
-- Refunds: [https://trancheiq.apps.grok.bot/refund](https://trancheiq.apps.grok.bot/refund)
+- Terms: [https://gettrancheiq.com/terms](https://gettrancheiq.com/terms)
+- Privacy: [https://gettrancheiq.com/privacy](https://gettrancheiq.com/privacy)
+- Refunds: [https://gettrancheiq.com/refund](https://gettrancheiq.com/refund)
 
 ## License
 
