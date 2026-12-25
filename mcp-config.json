@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "trancheiq": {
+      "type": "http",
+      "url": "https://trancheiq.apps.grok.bot/api/mcp"
+    }
+  }
+}
